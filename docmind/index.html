@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><title>DocMind · Обзор счетов</title>
+<link rel="icon" href="../glass/sign.svg" type="image/svg+xml">
+<script src="../glass/theme.js"></script>
+<link rel="stylesheet" href="../glass/type.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="controls.css">
+<script defer src="../glass/crystal.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<aside>
+ <button class="brand" id="brand" title="Открыть обзор"><img src="../glass/sign.svg" alt="" width="39" height="39">DocMind</button>
+ <small>Закупки</small><nav id="menu" aria-label="Разделы"></nav>
+ <div class="bottom">
+  <div class="server"><b><i></i>Веб-демо</b><span>Семь вымышленных счетов. Поиск без подключения к модели.</span></div>
+  <button id="profile" title="О демоверсии"><strong id="avatar">Д</strong><span id="who">Демоверсия</span><em data-icon="swap"></em></button>
+ </div>
+</aside>
+<main>
+ <a class="return" href="../index.html#docmind">← В портфолио</a><header><h1 id="title">Обзор</h1>
+ <div class="actions">
+  <button id="space" title="О демоверсии">Демоданные</button>
+  <button id="theme" aria-label="Сменить тему"><em data-icon="sun"></em><em data-icon="moon"></em></button>
+  <button id="download" title="Выгрузить счета в Excel"><em data-icon="export"></em>Excel</button>
+ </div></header>
+ <section id="hero">
+  <div class="intro">
+   <p class="eyebrow"><em data-icon="ai"></em>Закупки · Демо без ИИ</p>
+   <h2>Что проверить в счетах?</h2>
+   <form id="quick"><input id="query" name="query" aria-label="Вопрос по счетам" maxlength="450" autocomplete="off" placeholder="Например, сколько стоит цемент у «Маяка»?"><button id="ask" type="submit" title="Задать вопрос" aria-label="Задать вопрос"><em data-icon="arrow"></em></button></form>
+   <div class="actions">
+    <button id="upload" class="primary"><em data-icon="ai"></em>Пример вопроса</button>
+    <button id="compare"><em data-icon="compare"></em>Сравнить цены</button>
+   </div>
+  </div>
+  <div class="orb"><span></span><canvas data-crystal="3" data-zoom="1.02" tabindex="0" aria-label="Сфера ассистента. Поворачивайте мышью или стрелками"></canvas><img src="../glass/orb.webp" alt=""></div>
+ </section>
+ <div id="stats" aria-label="Количество счетов"></div>
+ <section id="panel">
+  <div class="toolbar"><h3 id="label">Последние счета</h3>
+   <div class="actions"><label class="find"><em data-icon="search"></em><input id="search" type="search" placeholder="Поиск" aria-label="Поиск"></label>
+   <button id="filter" title="Фильтр" aria-label="Фильтр"><em data-icon="filter"></em><span>Фильтр</span></button><button id="plus" title="Задать вопрос" aria-label="Задать вопрос"><em data-icon="ai"></em></button></div>
+  </div>
+  <div id="filters" hidden></div><div id="grid"></div>
+ </section>
+ <footer id="footer"></footer>
+</main>
+<dialog id="dialog" aria-labelledby="modalName"></dialog>
+<div id="toast" hidden role="status"></div>
+
+</body></html>
