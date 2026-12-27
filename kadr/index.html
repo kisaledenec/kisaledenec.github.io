@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Кадр · Подготовка фотографий</title>
+<link rel="icon" href="../glass/kadr.png"><script src="../glass/theme.js"></script>
+<link rel="stylesheet" href="../glass/type.css"><link rel="stylesheet" href="../glass/apps.css"><link rel="stylesheet" href="style.css">
+<script defer src="../glass/base.js"></script><script defer src="samples.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<a class="back" href="../index.html#kadr"><em data-i="back"></em> В портфолио</a>
+<header>
+<div class="brand"><img src="../glass/kadr.png" width="44" height="44" alt=""><h1>Кадр</h1><span>Подготовка фото</span></div>
+<div class="actions">
+<button class="plain" id="sample">Пример ASTER</button>
+<button id="folder"><em data-i="folder"></em>Из папки</button>
+<button id="add"><em data-i="plus"></em> Добавить фото</button>
+<button id="theme" title="Сменить тему"></button>
+</div>
+</header>
+<main>
+<section class="panel queue" aria-label="Очередь">
+<div class="line"><h2>Файлы <span id="count"></span></h2><button class="plain" id="clear">Очистить</button></div>
+<div id="items" aria-label="Выберите фото"></div>
+<button id="drop"><em data-i="pic"></em><b>Перетащите фото сюда</b><span>JPG и PNG, до 20 фото</span></button>
+</section>
+<section class="panel preview">
+<div class="bar"><h2 id="name">Фото</h2>
+<div class="segment" id="mode" aria-label="Просмотр">
+<button data-key="0">Оригинал</button><button data-key="1"><em data-i="compare"></em>Сравнить</button><button data-key="2">Результат</button></div></div>
+<div class="screen" data-compare="1">
+<img id="before" alt="Исходная фотография"><img id="after" alt="Обработанная фотография">
+<div class="badge">До</div><div class="badge right">После</div>
+<div class="divider" aria-hidden="true"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5m8-10 5 5-5 5"/></svg></div></div>
+<input tabindex="0" type="range" min="0" max="100" step="1" value="44" id="split" aria-label="Граница сравнения фото">
+<button id="empty" hidden><em data-i="up"></em>Выбрать фотографии</button>
+</div>
+<div class="line meta" role="status"><span id="out"></span><span id="size"></span></div>
+</section>
+<section class="panel config">
+<h2 class="tool-title"><em data-i="options"></em> Настройки</h2>
+<div class="group">
+<div class="line"><b>Размер</b><span class="muted" id="dimensions"></span></div>
+<div class="ratio" id="ratio">
+<button data-key="square"><em data-i="square"></em>1 : 1</button>
+<button data-key="portrait"><em data-i="portrait"></em>4 : 5</button>
+<button data-key="original"><em data-i="expand"></em>Исходный</button>
+</div>
+<div id="fit" class="segment"><button data-key="crop">Обрезать</button><button data-key="pad">Вписать</button></div>
+</div>
+<div class="group">
+<b>Формат файла</b>
+<div class="segment" id="format"><button data-key="jpeg">JPG</button><button data-key="png">PNG</button></div>
+<div id="compression">
+<label class="line" for="quality"><b>Качество JPG</b><strong id="percent">86%</strong></label>
+<input id="quality" type="range" min="30" max="100" value="86" aria-label="Качество JPG"></div>
+<p class="muted" id="pnghint" hidden>PNG сохраняет прозрачность. Сжатие без потери качества.</p>
+</div>
+<div class="group">
+<label for="mark"><b>Водяной знак</b></label><input id="mark" placeholder="Например, ASTER" maxlength="60" autocomplete="off">
+<label for="series"><b>Имя серии</b></label><input id="series" value="aster" placeholder="catalog" maxlength="50" autocomplete="off">
+</div>
+</section>
+<div class="note"><em data-i="shield"></em><div><b id="batch">Серия ASTER</b><small>Обработка в браузере. Оригиналы остаются у вас.</small></div></div>
+<button id="download" class="primary" disabled><em data-i="down"></em><span>Скачать копии</span></button>
+</main>
+<div class="privacy">Демо для браузера. Пример использует облегчённые фото ASTER. Для своих файлов выберите до 20 JPG или PNG по 20 МБ каждый. Общий объём до 100 МБ.</div>
+<input hidden id="files" type="file" accept="image/jpeg,image/png" multiple>
+<input hidden id="dirs" type="file" accept="image/jpeg,image/png" multiple webkitdirectory>
+<div id="toast" hidden role="status"></div>
+</body></html>
